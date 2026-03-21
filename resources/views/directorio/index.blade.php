@@ -25,6 +25,11 @@
                     <td>
                         <a href="/directorio/{{ $empleado['id'] }}">Ver</a>
                         <a href="/directorio/{{ $empleado['id'] }}/edit">Editar</a>
+                        <form method="POST" action="{{ route('directorio.destroy', $empleado['id']) }}" style="display:inline; margin-left: 8px;">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" onclick="return confirm('¿Eliminar este empleado?')">Eliminar</button>
+                        </form>
                     </td>
                 </tr>
                 @endforeach

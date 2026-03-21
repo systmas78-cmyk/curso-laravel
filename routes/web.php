@@ -10,4 +10,6 @@ Route::get('/', function () {
 
 Route::resource('directorio',
     DirectorioController::class
-);
+)->parameters([
+    'directorio' => 'empleado',
+]);

@@ -72,11 +72,9 @@ class DirectorioController extends Controller
         return view('directorio.index', compact('empleados'));
     }
 
-    public function show($id)
+    public function show(Empleado $empleado)
     {
-        $empleado = Empleado::find($id);
-        return view('directorio.show', 
-        compact('empleado'));
+        return view('directorio.show', compact('empleado'));
     }
 
     public function create()
@@ -104,9 +102,8 @@ class DirectorioController extends Controller
                      ->with('success', 'Empleado creado');
     }
 
-    public function edit($id)
+    public function edit(Empleado $empleado)
     {
-        $empleado = Empleado::findOrFail($id);
         return view('directorio.edit', compact('empleado'));
     }
 
